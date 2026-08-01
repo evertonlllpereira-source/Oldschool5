@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLD SCHOOL - Gestão Escola de Dança</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        madeira: {
+                            claro: '#A67C52',
+                            medio: '#8B5A2B',
+                            escuro: '#4D2C14'
+                        }
+                    },
+                    fontFamily: {
+                        vintage: ['Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .conteudo-oculto { display: none !important; }
+        .tab-ativa { background-color: #A67C52 !important; }
+        .card-btn { transition: all 0.2s; cursor: pointer; }
+        .card-btn:hover { transform: scale(1.02); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .form-input { border: 1px solid #d1b89e; padding: 8px 12px; border-radius: 6px; width: 100%; margin: 6px 0; outline-color: #8B5A2B; }
+        .btn-acao { background: #8B5A2B; color: white; padding: 8px 16px; border-radius: 6px; border: none; margin-top: 8px; }
+        .btn-acao:hover { background: #5C3317; }
+    </style>
+</head>
+<body class="bg-amber-50 min-h-screen">
+    <!-- Cabeçalho -->
+    <header class="bg-madeira-escuro text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-vintage font-bold">🎻 OLD SCHOOL</h1>
+            <p class="text-sm italic">Gestão de Escola de Dança</p>
+            <button id="btnMenu" class="text-2xl md:hidden"><i class="fa fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Navegação Principal -->
+    <nav id="menuPrincipal" class="bg-madeira-medio text-white hidden md:block">
+        <div class="container mx-auto">
+            <ul class="flex flex-col md:flex-row">
+                <li class="p-3 tab-perfil tab-ativa cursor-pointer" data-perfil="admin">
+                    <i class="fa fa-cog mr-1"></i> Administrador
+                </li>
+                <li class="p-3 tab-perfil hover:bg-madeira-claro cursor-pointer" data-perfil="professor">
+                    <i class="fa fa-graduation-cap mr-1"></i> Professor
+                </li>
+                <li class="p-3 tab-perfil hover:bg-madeira-claro cursor-pointer" data-perfil="aluno">
+                    <i class="fa fa-user mr-1"></i> Aluno
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto p-4 my-4">
+        <!-- VOLTAR (visível só em telas de cadastro) -->
+        <button id="btnVoltar" class="conteudo-oculto btn-acao mb-4">
+            <i class="fa fa-arrow-left mr-1"></i> Voltar ao Painel
+        </button>
+
+        <!-- PAINEL ADMINISTRADOR -->
+        <section id="painel-admin" class="conteudo-perfil">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">📊 Painel Administrativo</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="cad-aluno">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-users mr-2"></i>Gestão de Alunos</h3>
+                    <p class="text-sm text-gray-600">Cadastro, consulta e histórico</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="cad-matricula">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-list-alt mr-2"></i>Matrículas</h3>
+                    <p class="text-sm text-gray-600">Ativas, pendentes e renovações</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="cad-financeiro">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-money mr-2"></i>Financeiro</h3>
+                    <p class="text-sm text-gray-600">Pix, boleto, cartão recorrente / Alerta dia 15</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="fluxo-caixa">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-exchange mr-2"></i>Fluxo de Caixa</h3>
+                    <p class="text-sm text-gray-600">Entradas, saídas e saldo</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="comissoes">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-percent mr-2"></i>Comissões Professores</h3>
+                    <p class="text-sm text-gray-600">Cálculo e relatórios</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="presenca">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-check-square-o mr-2"></i>Controle de Presença</h3>
+                    <p class="text-sm text-gray-600">Por turma e aluno</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="nf">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-file-text mr-2"></i>Notas Fiscais</h3>
+                    <p class="text-sm text-gray-600">Emissão e registro</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="relatorios">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-line-chart mr-2"></i>Dashboard & Relatórios</h3>
+                    <p class="text-sm text-gray-600">Crescimento, inadimplência, frequência</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio card-btn abrir-tela" data-tela="mensagens">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-comments mr-2"></i>Mensagens</h3>
+                    <p class="text-sm text-gray-600">Comunicação geral</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELAS DE CADASTRO ADMIN -->
+        <section id="cad-aluno" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">👤 Cadastro de Aluno</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <label>Nome Completo</label><input type="text" class="form-input" placeholder="Digite o nome">
+                <label>CPF</label><input type="text" class="form-input" placeholder="000.000.000-00">
+                <label>Telefone</label><input type="text" class="form-input" placeholder="(00) 90000-0000">
+                <label>E-mail</label><input type="email" class="form-input" placeholder="email@exemplo.com">
+                <label>Endereço</label><input type="text" class="form-input" placeholder="Rua, número, bairro">
+                <button class="btn-acao">Salvar Cadastro</button>
+            </div>
+        </section>
+
+        <section id="cad-matricula" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">📝 Cadastro de Matrícula</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <label>Nome do Aluno</label><input type="text" class="form-input" placeholder="Selecione ou digite">
+                <label>Turma / Modalidade</label>
+                <select class="form-input">
+                    <option>Forró Iniciante - 20h Quartas</option>
+                    <option>Samba Iniciante - 21h Quartas</option>
+                </select>
+                <label>Status</label>
+                <select class="form-input">
+                    <option>Ativa</option><option>Pendente</option><option>Cancelada</option>
+                </select>
+                <button class="btn-acao">Salvar Matrícula</button>
+            </div>
+        </section>
+
+        <section id="cad-financeiro" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">💸 Cadastro de Pagamento / Cobrança</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <label>Aluno</label><input type="text" class="form-input" placeholder="Nome do aluno">
+                <label>Valor Mensalidade</label><input type="text" class="form-input" placeholder="R$ 0,00">
+                <label>Vencimento padrão: dia 15</label>
+                <select class="form-input">
+                    <option>Pix</option><option>Boleto</option><option>Cartão Recorrente</option>
+                </select>
+                <button class="btn-acao">Cadastrar Cobrança</button>
+            </div>
+        </section>
+
+        <section id="fluxo-caixa" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">💵 Fluxo de Caixa</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <label>Tipo</label>
+                <select class="form-input"><option>Entrada</option><option>Saída</option></select>
+                <label>Descrição</label><input type="text" class="form-input" placeholder="Ex: Mensalidade Forró">
+                <label>Valor R$</label><input type="text" class="form-input" placeholder="0,00">
+                <button class="btn-acao">Registrar</button>
+            </div>
+        </section>
+
+        <section id="comissoes" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">📈 Comissões de Professores</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <label>Nome Professor</label><input type="text" class="form-input">
+                <label>% Comissão por aula/aluno</label><input type="text" class="form-input" placeholder="Ex: 30">
+                <button class="btn-acao">Salvar Regra</button>
+            </div>
+        </section>
+
+        <section id="presenca" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">✅ Registro de Presença</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <label>Turma</label>
+                <select class="form-input">
+                    <option>Forró 20h</option><option>Samba 21h</option>
+                </select>
+                <label>Nome Aluno</label><input type="text" class="form-input">
+                <div class="mt-2">
+                    <label><input type="radio" name="presenca"> Presente</label>
+                    <label class="ml-3"><input type="radio" name="presenca"> Ausente</label>
+                </div>
+                <button class="btn-acao">Registrar</button>
+            </div>
+        </section>
+
+        <section id="nf" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">🧾 Emissão de Nota Fiscal</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <label>Aluno / CPF</label><input type="text" class="form-input">
+                <label>Referência</label><input type="text" class="form-input" placeholder="Mês/Ano - modalidade">
+                <label>Valor R$</label><input type="text" class="form-input">
+                <button class="btn-acao">Emitir NF</button>
+            </div>
+        </section>
+
+        <section id="relatorios" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">📑 Relatórios e Indicadores</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <p class="mb-3">Selecione o tipo de relatório:</p>
+                <select class="form-input">
+                    <option>Alunos Ativos</option><option>Inadimplência</option><option>Frequência</option>
+                    <option>Receita Mensal</option><option>Comissões</option>
+                </select>
+                <label>Período: de</label>
+                <input type="date" class="form-input"> até <input type="date" class="form-input">
+                <button class="btn-acao">Gerar Relatório</button>
+            </div>
+        </section>
+
+        <section id="mensagens" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">💬 Central de Mensagens</h2>
+            <div class="bg-white p-5 rounded-lg shadow max-w-lg">
+                <label>Destinatário</label><input type="text" class="form-input">
+                <label>Mensagem</label><textarea class="form-input" rows="4" placeholder="Digite seu aviso/mensagem..."></textarea>
+                <button class="btn-acao">Enviar</button>
+            </div>
+        </section>
+
+        <!-- PAINEL PROFESSOR -->
+        <section id="painel-professor" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">👨‍🏫 Painel do Professor</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-claro card-btn">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-list-ul"></i> Minhas Turmas</h3>
+                    <p class="text-sm">Lista de alunos e horários</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-claro card-btn abrir-tela" data-tela="presenca">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-check"></i> Registrar Presença</h3>
+                    <p class="text-sm">Marcar frequência das aulas</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-claro card-btn">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-money"></i> Minhas Comissões</h3>
+                    <p class="text-sm">Visualizar valores e período</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-claro card-btn abrir-tela" data-tela="mensagens">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-comment"></i> Mensagens</h3>
+                    <p class="text-sm">Contato com escola/alunos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÁREA ALUNO -->
+        <section id="painel-aluno" class="conteudo-perfil conteudo-oculto">
+            <h2 class="text-xl font-bold text-madeira-escuro mb-4">👤 Área do Aluno</h2>
+            <div class="bg-amber-100 p-3 rounded-lg mb-4 text-madeira-escuro">
+                <i class="fa fa-bell mr-2"></i><strong>Alerta:</strong> Mensalidades com vencimento até o dia 15 de cada mês!
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-claro">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-user-circle"></i> Meus Dados</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-claro">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-clipboard"></i> Minhas Matrículas/Turmas</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-credit-card"></i> Pagamentos</h3>
+                    <p class="text-sm">Pix, boleto, cartão e comprovantes</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-l-4 border-madeira-medio">
+                    <h3 class="font-bold text-madeira-medio"><i class="fa fa-bullhorn"></i> Avisos e Mensagens</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-madeira-escuro text-white p-4 text-center text-sm">
+        <p>OLD SCHOOL - Gestão de Escola de Dança | Seguro e Escalável</p>
+    </footer>
+
+    <!-- SCRIPT FUNCIONAL DE NAVEGAÇÃO -->
+    <script>
+        // Menu mobile
+        const btnMenu = document.getElementById('btnMenu');
+        const menuPrincipal = document.getElementById('menuPrincipal');
+        btnMenu.addEventListener('click', () => menuPrincipal.classList.toggle('hidden'));
+
+        // Troca de perfis
+        const abasPerfil = document.querySelectorAll('.tab-perfil');
+        const paineis = { admin: 'painel-admin', professor: 'painel-professor', aluno: 'painel-aluno' };
+        const btnVoltar = document.getElementById('btnVoltar');
+
+        function ocultarTodas() {
+            document.querySelectorAll('.conteudo-perfil').forEach(el => el.classList.add('conteudo-oculto'));
+        }
+
+        // Abrir telas de cadastro
+        document.querySelectorAll('.abrir-tela').forEach(botao => {
+            botao.addEventListener('click', () => {
+                const tela = botao.getAttribute('data-tela');
+                ocultarTodas();
+                document.getElementById(tela).classList.remove('conteudo-oculto');
+                btnVoltar.classList.remove('conteudo-oculto');
+                window.scrollTo(0,0);
+            });
+        });
+
+        // Voltar ao painel do perfil atual
+        btnVoltar.addEventListener('click', () => {
+            ocultarTodas();
+            const perfilAtivo = document.querySelector('.tab-perfil.tab-ativa').dataset.perfil;
+            document.getElementById(paineis[perfilAtivo]).classList.remove('conteudo-oculto');
+            btnVoltar.classList.add('conteudo-oculto');
+        });
+
+        // Navegação entre perfis
+        abasPerfil.forEach(aba => {
+            aba.addEventListener('click', () => {
+                abasPerfil.forEach(a => a.classList.remove('tab-ativa', 'bg-madeira-claro'));
+                aba.classList.add('tab-ativa');
+                ocultarTodas();
+                btnVoltar.classList.add('conteudo-oculto');
+                document.getElementById(paineis[aba.dataset.perfil]).classList.remove('conteudo-oculto');
+                if(window.innerWidth < 768) menuPrincipal.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
